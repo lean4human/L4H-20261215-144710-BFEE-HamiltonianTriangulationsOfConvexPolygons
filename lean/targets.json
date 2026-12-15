@@ -9,5 +9,36 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-144710-BFEE-HamiltonianTriangulationsOfConvexPolygons",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751",
+      "source": {
+        "revision": "4fc08d4a21982b529365388010ff77f86e3499b7",
+        "path": "README.md",
+        "sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
+        "authors": [
+          "Esther M. Arkin",
+          "Martin Held",
+          "Joseph S. B. Mitchell",
+          "Steven S. Skiena"
+        ],
+        "locator": "Problem 29, Partial and Related Results, convex polygon assertion",
+        "prior_credit": "The Open Problems Project cites Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena for the planar comparison. Their account presents the fan construction."
+      },
+      "reading": {
+        "en": {
+          "statement": "Every convex polygon has a triangulation on its own vertices in which all the triangles can be listed exactly once, with consecutive triangles sharing a whole side.",
+          "title": "Hamiltonian triangulations of convex polygons",
+          "value": "The formal claim tests the traversal property of a triangulation while retaining every prescribed boundary vertex."
+        },
+        "zh": {
+          "statement": "每个凸多边形都可以只用自身顶点作三角剖分，使所有三角形都能恰好列出一次，且相邻两项共享一条完整的边。",
+          "title": "凸多边形的哈密顿三角剖分",
+          "value": "这个命题保留指定的全部边界顶点，同时要求三角剖分允许逐面遍历。"
+        }
+      }
+    }
+  }
 }
