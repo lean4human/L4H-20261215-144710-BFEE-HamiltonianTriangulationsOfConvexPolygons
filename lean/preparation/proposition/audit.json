@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "连续三点若有一点位于另外两点之间就会违反极点条件。",
+      "clause": "type",
+      "conclusion": "所有满足这些条件的区域都须给出合格三角剖分。",
+      "definitions": "顶点互异，非相邻边不交，相邻边只交于端点，边界恰为闭折线。",
+      "dependencies": "边界等式和紧性选出简单闭折线的有界一侧及其边界。",
+      "hypotheses": "区域有非空内部且凸，每个给定顶点在其余顶点的凸包外。",
+      "nonvacuity": "三个不共线点按循环顺序及其闭凸包给出一个合格区域。",
+      "quantifiers": "对每个至少三点的序列前缀及每个符合边界条件的紧区域量化。",
+      "scope_and_credit": "原文的凸多边形按极点列举，未强求严格的角度数值界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四边形的两片共享对角线，交集为两个共同端点的凸包。",
+      "clause": "triangulation",
+      "conclusion": "同一列三角形构成不额外加点的完整剖分。",
+      "definitions": "每个三点集仿射无关且仅来自原边界，凸包为闭三角形。",
+      "dependencies": "凸性保证全部对角线包含在区域内，扇形的并是整个凸包。",
+      "hypotheses": "所有给定顶点都被用到，任意不同三角形只能交于共有面。",
+      "nonvacuity": "在凸多边形中由一个顶点连接其余非邻接顶点即可成扇形。",
+      "quantifiers": "每个区域点都须被某一项覆盖，反过来每一项的点亦在区域中。",
+      "scope_and_credit": "作者稿第二节第三页的构造使用全部原顶点且没有额外点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三角形只需一项，单节点路径不要求有任何邻接步。",
+      "clause": "order",
+      "conclusion": "该次序给出对偶图的哈密顿路径，无须最后一项回到第一项。",
+      "definitions": "两个不同三角形的公共顶点数为二时正好共享一条完整边。",
+      "dependencies": "交集条件排除了仅有边的一部分重叠所形成的伪邻接。",
+      "hypotheses": "不同下标下的三点集互异，枚举的集合就是整个剖分。",
+      "nonvacuity": "按边界次序枚举扇形中各三角形，每步共享一条放射状对角线。",
+      "quantifiers": "序列长度为正，检查每个在有效下标范围内的相邻对。",
+      "scope_and_credit": "存档作为相关结果引述，书面构造位于引用的作者稿。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "29685bf6eb4c35ae599c99bfb5318431f2ecb8e957769d7e33242b340d213a71",
+  "repository": "lean4human/L4H-20261215-144710-BFEE-HamiltonianTriangulationsOfConvexPolygons",
+  "reviewer_operation": "site-review-JRyofy-oxGsGJcv7m0i249BLlY_UrCz9hoxY89y4cK0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "平面正面结论要求对每个凸多边形给出按公共整边遍历的剖分。顶点只取边界折线的有效前缀且必须全为极点。单元互异、交面、覆盖以及相邻项的条件与由一个顶点发出全部对角线的扇形剖分相容。",
+  "source_digest": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
+  "target_id": "proposition"
+}
