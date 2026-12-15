@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751",
-      "source": {
-        "revision": "4fc08d4a21982b529365388010ff77f86e3499b7",
-        "path": "README.md",
-        "sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
-        "authors": [
-          "Esther M. Arkin",
-          "Martin Held",
-          "Joseph S. B. Mitchell",
-          "Steven S. Skiena"
-        ],
-        "locator": "Problem 29, Partial and Related Results, convex polygon assertion",
-        "prior_credit": "The Open Problems Project cites Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena for the planar comparison. Their account presents the fan construction."
-      },
       "reading": {
         "en": {
           "statement": "Every convex polygon has a triangulation on its own vertices in which all the triangles can be listed exactly once, with consecutive triangles sharing a whole side.",
@@ -38,7 +23,46 @@
           "title": "凸多边形的哈密顿三角剖分",
           "value": "这个命题保留指定的全部边界顶点，同时要求三角剖分允许逐面遍历。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The closing edge uses the first vertex. Nonconsecutive sides cannot touch. A triangle gives a single cell with no adjacency to check. Cells meeting at just one vertex cannot be consecutive.",
+        "correspondence": {
+          "conclusion": "Some triangulation admits the required spanning path.",
+          "correspondence": "The listed triangles cover precisely the region, use every boundary vertex, have pairwise intersections equal to the hulls of their common vertices and occur without repetition. Thus two common vertices mean one full edge. Conversely a Hamiltonian path orders the triangles and defines the sequence on its finite prefix.",
+          "definitions": "Each side is the convex hull of two consecutive vertices. The intersection test makes their cyclic concatenation simple. By Jordan separation the boundary, compactness and nonempty interior determine the closed bounded side. Each triangle has three affinely independent vertices.",
+          "hypotheses": "The compact region is convex and no vertex belongs to the convex hull of the other vertices, as in the fan construction.",
+          "reviewer": "site-review-JRyofy-oxGsGJcv7m0i249BLlY_UrCz9hoxY89y4cK0",
+          "scope": "The archive states this fact and cites the earlier paper without giving the proof. The other form records this distinction. This claim concerns simple polygons with prescribed boundary, not arbitrary point sets, and makes no claim about rendering times.",
+          "source_statement": "Every convex polygon has a triangulation on its own vertices in which all the triangles can be listed exactly once, with consecutive triangles sharing a whole side."
+        },
+        "dependencies": "Real convex hulls, affine independence, topology of the plane, finite cardinalities and the Jordan curve theorem for the reading of the polygon definition. No other point of this inventory is assumed.",
+        "domains": "The first n values of a point sequence list the boundary cyclically. The compact region has exactly this polygonal boundary and nonempty interior. Its triangulation is indexed by a nonempty finite initial segment.",
+        "evidence": {
+          "audit_sha256": "2e4828664f8ea6516e7b5ce68372f8e634dcd2914c0c70ae46baf81d322fe168",
+          "owner_pull_request": 1,
+          "proposal_sha256": "29685bf6eb4c35ae599c99bfb5318431f2ecb8e957769d7e33242b340d213a71"
+        },
+        "nonvacuity": "A triangle meets all assumptions. For a convex quadrilateral a diagonal gives two triangles with a common edge.",
+        "preparer": "site-publication-4fc08d4a21982b529365388010ff77f86e3499b7",
+        "reviewer": "site-review-JRyofy-oxGsGJcv7m0i249BLlY_UrCz9hoxY89y4cK0",
+        "source_sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
+        "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751"
+      },
+      "source": {
+        "authors": [
+          "Esther M. Arkin",
+          "Martin Held",
+          "Joseph S. B. Mitchell",
+          "Steven S. Skiena"
+        ],
+        "locator": "Problem 29, Partial and Related Results, convex polygon assertion",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project cites Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena for the planar comparison. Their account presents the fan construction.",
+        "revision": "4fc08d4a21982b529365388010ff77f86e3499b7",
+        "sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139"
+      },
+      "state": "ready",
+      "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751"
     }
   }
 }
