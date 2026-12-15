@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every convex polygon",
+      "id": "type",
+      "lean_fragment": "∀ (n : ℕ) (p : ℕ → Point29) (R : Set Point29),\n    polygon29 n p R → Convex ℝ R →\n    (∀ i < n, p i ∉ convexHull ℝ {x | ∃ j < n, j ≠ i ∧ x = p j}) →\n    path29 n p R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "triangulation",
+      "id": "triangulation",
+      "lean_fragment": "(∀ x, x ∈ R ↔ ∃ i < m, x ∈ convexHull ℝ (f i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hamiltonian",
+      "id": "order",
+      "lean_fragment": "∀ i : ℕ, i + 1 < m → (f i ∩ f (i + 1)).ncard = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4fc08d4a21982b529365388010ff77f86e3499b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal claim tests the traversal property of a triangulation while retaining every prescribed boundary vertex.",
+      "credit": "The Open Problems Project cites Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena for the planar comparison. Their account presents the fan construction.",
+      "motivation": "Can a traversal of a polygon reuse the previous edge at each step?",
+      "statement": "Every convex polygon has a triangulation on its own vertices in which all the triangles can be listed exactly once, with consecutive triangles sharing a whole side.",
+      "title": "Hamiltonian triangulations of convex polygons"
+    },
+    "zh": {
+      "contribution": "这个命题保留指定的全部边界顶点，同时要求三角剖分允许逐面遍历。",
+      "credit": "The Open Problems Project 引用 Arkin、Held、Mitchell 和 Skiena 的工作。四位作者给出从一个顶点作扇形剖分的构造。",
+      "motivation": "沿三角形逐个遍历时，每一步都能复用上一步的一条边吗？",
+      "statement": "每个凸多边形都可以只用自身顶点作三角剖分，使所有三角形都能恰好列出一次，且相邻两项共享一条完整的边。",
+      "title": "凸多边形的哈密顿三角剖分"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-144710-BFEE-HamiltonianTriangulationsOfConvexPolygons",
+  "review_scope": {
+    "boundary_cases": "The closing edge uses the first vertex. Nonconsecutive sides cannot touch. A triangle gives a single cell with no adjacency to check. Cells meeting at just one vertex cannot be consecutive.",
+    "correspondence": {
+      "conclusion": "Some triangulation admits the required spanning path.",
+      "correspondence": "The listed triangles cover precisely the region, use every boundary vertex, have pairwise intersections equal to the hulls of their common vertices and occur without repetition. Thus two common vertices mean one full edge. Conversely a Hamiltonian path orders the triangles and defines the sequence on its finite prefix.",
+      "definitions": "Each side is the convex hull of two consecutive vertices. The intersection test makes their cyclic concatenation simple. By Jordan separation the boundary, compactness and nonempty interior determine the closed bounded side. Each triangle has three affinely independent vertices.",
+      "hypotheses": "The compact region is convex and no vertex belongs to the convex hull of the other vertices, as in the fan construction.",
+      "reviewer": "site-review-JRyofy-oxGsGJcv7m0i249BLlY_UrCz9hoxY89y4cK0",
+      "scope": "The archive states this fact and cites the earlier paper without giving the proof. The other form records this distinction. This claim concerns simple polygons with prescribed boundary, not arbitrary point sets, and makes no claim about rendering times.",
+      "source_statement": "Every convex polygon has a triangulation on its own vertices in which all the triangles can be listed exactly once, with consecutive triangles sharing a whole side."
+    },
+    "dependencies": "Real convex hulls, affine independence, topology of the plane, finite cardinalities and the Jordan curve theorem for the reading of the polygon definition. No other point of this inventory is assumed.",
+    "domains": "The first n values of a point sequence list the boundary cyclically. The compact region has exactly this polygonal boundary and nonempty interior. Its triangulation is indexed by a nonempty finite initial segment.",
+    "nonvacuity": "A triangle meets all assumptions. For a convex quadrilateral a diagonal gives two triangles with a common edge.",
+    "preparer": "site-publication-4fc08d4a21982b529365388010ff77f86e3499b7",
+    "reviewer": "site-review-JRyofy-oxGsGJcv7m0i249BLlY_UrCz9hoxY89y4cK0",
+    "source_sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
+    "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Esther M. Arkin",
+      "Martin Held",
+      "Joseph S. B. Mitchell",
+      "Steven S. Skiena"
+    ],
+    "locator": "Problem 29, Partial and Related Results, convex polygon assertion",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project cites Esther M. Arkin, Martin Held, Joseph S. B. Mitchell and Steven S. Skiena for the planar comparison. Their account presents the fan construction.",
+    "revision": "4fc08d4a21982b529365388010ff77f86e3499b7",
+    "sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139"
+  },
+  "source_digest": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139",
+  "sources": {
+    "README.md": {
+      "sha256": "e3bcd989dfd122945921bb42e28c638faced4f077a4dbc68b790cb28a89e6139"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.LinearAlgebra.AffineSpace.Independent\nimport Mathlib.Data.Set.Card\nimport Mathlib.Topology.Instances.Real.Lemmas\n\nabbrev Point29 := ℝ × ℝ\n\ndef side29 (n : ℕ) (p : ℕ → Point29) (i : ℕ) : Set Point29 :=\n  {p i, p ((i+1)%n)}\n\ndef polygon29 (n : ℕ) (p : ℕ → Point29) (R : Set Point29) : Prop :=\n  3 ≤ n ∧ (∀ i < n, ∀ j < n, p i = p j → i = j) ∧\n  (∀ i < n, ∀ j < n, i ≠ j →\n    convexHull ℝ (side29 n p i) ∩ convexHull ℝ (side29 n p j) =\n      convexHull ℝ (side29 n p i ∩ side29 n p j)) ∧\n  IsCompact R ∧ (interior R).Nonempty ∧\n  (∀ x, x ∈ frontier R ↔ ∃ i < n, x ∈ convexHull ℝ (side29 n p i))\n\ndef path29 (n : ℕ) (p : ℕ → Point29) (R : Set Point29) : Prop :=\n  ∃ (m : ℕ) (f : ℕ → Set Point29), 0 < m ∧\n    (∀ i < m, f i ⊆ {x | ∃ j < n, x = p j} ∧ (f i).ncard = 3 ∧\n      AffineIndependent ℝ (fun x : f i => (x : Point29))) ∧\n    (∀ j < n, ∃ i < m, p j ∈ f i) ∧\n    (∀ x, x ∈ R ↔ ∃ i < m, x ∈ convexHull ℝ (f i)) ∧\n    (∀ i < m, ∀ j < m, i ≠ j → f i ≠ f j ∧\n      convexHull ℝ (f i) ∩ convexHull ℝ (f j) = convexHull ℝ (f i ∩ f j)) ∧\n    ∀ i : ℕ, i + 1 < m → (f i ∩ f (i + 1)).ncard = 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : ℕ → Point29) (R : Set Point29),\n    polygon29 n p R → Convex ℝ R →\n    (∀ i < n, p i ∉ convexHull ℝ {x | ∃ j < n, j ≠ i ∧ x = p j}) →\n    path29 n p R\n",
+    "state": "preparing",
+    "target_digest": "eb7693c77d1e1fa4024ddff3219ce6ac18237869b339e6fc6aa23c581507e751"
+  },
+  "target_id": "proposition"
+}
